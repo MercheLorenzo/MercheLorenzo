@@ -1,0 +1,36 @@
+name: GitHub Metrics
+
+on:
+  # Actualización automática diaria
+  schedule:
+    - cron: "15 0 * * *"
+
+  # Permite ejecutar manualmente
+  workflow_dispatch:
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Generate GitHub Metrics
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+
+          user: MercheLorenzo
+          template: classic
+          filename: github-metrics.svg
+
+          base: header, activity, community, repositories, metadata
+
+          config_timezone: Europe/Madrid
+
+          plugin_languages: yes
+          plugin_languages_limit: 6
+          plugin_languages_sections: most-used
+          plugin_languages_threshold: 0%
+          plugin_languages_colors: github
